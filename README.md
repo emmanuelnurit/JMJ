@@ -1,92 +1,120 @@
-# Jean Michel Jarvis - Agent Orchestrateur Intelligent
+# Jean Michel Jarvis - Agent Orchestrateur pour Claude Code
 
-## Vue d'ensemble
+Agent orchestrateur intelligent qui analyse vos demandes, les décompose en tâches, et délègue chaque tâche à des agents spécialisés via le Claude Agent SDK.
 
-Jean Michel Jarvis est un agent orchestrateur intelligent capable d'analyser vos demandes complexes, de les décomposer en étapes réalisables, et de déléguer le travail à des agents spécialisés.
+## 🎯 Vue d'ensemble
 
-## Architecture
+Jarvis est conçu spécifiquement pour **Claude Code** et utilise :
+- **Skills** personnalisés pour chaque spécialité
+- **Task tool** pour lancer des sous-agents
+- **Slash commands** pour l'invocation rapide
 
-### Orchestrateur Principal
-- **Jarvis**: Analyse les demandes, planifie les étapes, coordonne les agents
+## 🤖 Agents Spécialisés (Skills)
 
-### Agents Spécialisés
+Jarvis coordonne 9 agents experts :
 
-#### Développement
-- **Backend Developer**: Développement d'APIs, bases de données, logique métier
-- **Frontend Developer**: Interfaces utilisateur, React, Vue.js, design responsive
-- **Thelia Module Developer**: Création et maintenance de modules Thelia
-- **Thelia Template Developer**: Développement de templates et thèmes Thelia
+| Skill | Spécialité |
+|-------|-----------|
+| `backend-developer` | APIs, bases de données, logique métier |
+| `frontend-developer` | React, Vue.js, interfaces utilisateur |
+| `designer` | UI/UX, maquettes, design systems |
+| `n8n-specialist` | Workflows d'automation, intégrations |
+| `thelia-module-developer` | Modules e-commerce Thelia |
+| `thelia-template-developer` | Templates et thèmes Thelia |
+| `critical-thinker` | Code review, QA, optimisations |
+| `analyst` | Analyse fonctionnelle, spécifications |
+| `architect` | Architecture logicielle, design patterns |
 
-#### Automation & Workflow
-- **N8N Specialist**: Création et optimisation de workflows n8n
+## 🚀 Utilisation
 
-#### Design & UX
-- **Designer**: Design d'interfaces, expérience utilisateur, maquettes
+### Via Slash Command
 
-#### Analyse & Stratégie
-- **Analyst**: Analyse de données, métriques, rapports
-- **Architect**: Architecture logicielle, patterns, scalabilité
-- **Critical Thinker**: Revue critique, identification de problèmes, optimisations
-
-## Fonctionnement
-
-1. **Analyse de la demande**: Jarvis analyse votre requête pour comprendre les objectifs
-2. **Décomposition**: Création d'un plan d'action avec les étapes nécessaires
-3. **Sélection d'agents**: Identification des agents spécialisés requis
-4. **Orchestration**: Coordination du travail entre les agents
-5. **Synthèse**: Consolidation des résultats et retour utilisateur
-
-## Installation
-
-```bash
-npm install
-npm run build
+```
+/jarvis Créer un workflow n8n pour synchroniser les commandes Thelia avec Salesforce
 ```
 
-## Utilisation
+### Direct dans Claude Code
 
-```typescript
-import { Jarvis } from './src/orchestrator/jarvis';
-
-const jarvis = new Jarvis();
-
-// Exemple de demande
-await jarvis.processRequest(
-  "Je veux créer un workflow n8n qui synchronise les commandes Thelia avec notre CRM"
-);
+```
+Utilise Jarvis pour développer un module Thelia de points de fidélité avec :
+- Backend API pour gérer les points
+- Interface d'administration
+- Intégration avec le checkout
 ```
 
-## Exemples d'utilisation
+## 📋 Comment ça marche
 
-### Création de module Thelia
+1. **Analyse** : Jarvis analyse votre demande
+2. **Décomposition** : Identifie les tâches et domaines techniques
+3. **Sélection** : Choisit les skills appropriés pour chaque tâche
+4. **Délégation** : Lance les agents via le Task tool
+5. **Coordination** : Gère les dépendances entre tâches
+6. **Agrégation** : Consolide les résultats
+
+## 💡 Exemples
+
+### Workflow N8N
 ```
-"Crée un module Thelia pour gérer les points de fidélité clients"
+/jarvis Créer un workflow n8n qui envoie un email de bienvenue après chaque inscription
+et synchronise le nouveau client avec Mailchimp
 ```
 
-### Workflow n8n
+### Module Thelia
 ```
-"Configure un workflow n8n pour envoyer des emails automatiques après chaque commande"
-```
-
-### Développement full-stack
-```
-"Développe une API REST pour gérer les produits et un dashboard d'administration"
+/jarvis Développer un module Thelia pour gérer les avis clients avec notation par étoiles,
+modération, et affichage sur les fiches produits
 ```
 
-## Agents Disponibles
+### Application Full-Stack
+```
+/jarvis Créer une API REST pour gérer un catalogue de produits et un dashboard React
+pour l'administration avec authentification JWT
+```
 
-| Agent | Spécialité | Cas d'usage |
-|-------|-----------|-------------|
-| Backend Developer | Node.js, PHP, APIs | Développement serveur |
-| Frontend Developer | React, Vue, CSS | Interfaces utilisateur |
-| Thelia Module Dev | Modules Thelia | Extensions e-commerce |
-| Thelia Template Dev | Templates Smarty | Thèmes Thelia |
-| N8N Specialist | Workflows, Automation | Automatisation |
-| Designer | UI/UX, Maquettes | Design |
-| Analyst | Données, Analytics | Analyse |
-| Architect | Architecture | Conception système |
-| Critical Thinker | Review, QA | Qualité |
+## 📁 Structure
 
-## Extensibilité
+```
+.claude/
+├── commands/
+│   └── jarvis.md          # Slash command /jarvis
+└── skills/
+    ├── backend-developer.md
+    ├── frontend-developer.md
+    ├── designer.md
+    ├── n8n-specialist.md
+    ├── thelia-module-developer.md
+    ├── thelia-template-developer.md
+    ├── critical-thinker.md
+    ├── analyst.md
+    └── architect.md
+```
 
-Vous pouvez facilement ajouter de nouveaux agents spécialisés en étendant la classe `BaseAgent`.
+## 🎓 Skills Disponibles
+
+Chaque skill est un agent expert que Jarvis peut invoquer. Les skills sont des fichiers markdown dans `.claude/skills/` qui définissent l'expertise, l'approche et les instructions pour chaque agent.
+
+## 🔧 Personnalisation
+
+Pour ajouter un nouveau skill :
+
+1. Créez un fichier `.claude/skills/mon-skill.md`
+2. Définissez l'expertise et l'approche
+3. Jarvis pourra automatiquement l'utiliser
+
+## 📖 Documentation
+
+- Chaque skill contient sa propre documentation
+- Les exemples sont dans `examples/`
+- Architecture détaillée dans `ARCHITECTURE.md`
+
+## 🌟 Avantages
+
+- ✅ **Spécialisation** : Chaque agent est expert dans son domaine
+- ✅ **Coordination** : Jarvis orchestre intelligemment
+- ✅ **Évolutif** : Facile d'ajouter de nouveaux skills
+- ✅ **Natif Claude Code** : Utilise le SDK officiel
+- ✅ **Contexte préservé** : Les agents partagent le contexte du projet
+
+---
+
+Propulsé par Claude Code et le Claude Agent SDK
